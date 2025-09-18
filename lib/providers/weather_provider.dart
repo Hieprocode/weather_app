@@ -1,5 +1,3 @@
-// lib/providers/weather_provider.dart
-
 import 'package:flutter/material.dart';
 import '../models/weather_model.dart';
 import '../services/weather_service.dart';
@@ -14,7 +12,6 @@ class WeatherProvider with ChangeNotifier {
   bool _isLoading = false;
   String? _errorMessage;
 
-  // Cung cấp các getter để UI có thể truy cập
   Weather? get weather => _weather;
   bool get isLoading => _isLoading;
   String? get errorMessage => _errorMessage;
@@ -26,14 +23,11 @@ class WeatherProvider with ChangeNotifier {
     notifyListeners();
 
     try {
-      // Lấy dữ liệu thời tiết hiện tại (như cũ)
       _weather = await _weatherService.getWeather(sanitizedCityName);
 
-      // MỚI: Lấy luôn dữ liệu dự báo 5 ngày
       _forecasts = await _weatherService.getFiveDayForecast(sanitizedCityName);
     } catch (e) {
       _errorMessage = e.toString();
-      // Xóa dữ liệu cũ nếu có lỗi
       _weather = null;
       _forecasts = [];
     } finally {

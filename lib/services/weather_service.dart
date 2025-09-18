@@ -2,18 +2,16 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:collection/collection.dart';
 import '../models/weather_model.dart';
-import '../models/forecast_model.dart'; // SỬA: Thêm import còn thiếu
+import '../models/forecast_model.dart';
 
 class WeatherService {
   final String apiKey;
-  // SỬA: Đưa baseUrl về dạng chung, không chứa endpoint
+
   static const String _baseUrl = 'https://api.openweathermap.org/data/2.5';
 
-  // SỬA: Bỏ required và gán trực tiếp
   WeatherService(this.apiKey);
 
   Future<Weather> getWeather(String cityName) async {
-    // SỬA: Chỉ định rõ endpoint là /weather
     final Uri uri = Uri.parse(
       '$_baseUrl/weather?q=$cityName&appid=$apiKey&units=metric&lang=vi',
     );
@@ -23,14 +21,12 @@ class WeatherService {
     if (response.statusCode == 200) {
       return Weather.fromJson(jsonDecode(response.body));
     } else {
-      // Ném ra lỗi chi tiết hơn
       final errorBody = jsonDecode(response.body);
       throw Exception('Không tìm thấy thành phố: ${errorBody['message']}');
     }
   }
 
   Future<List<Forecast>> getFiveDayForecast(String cityName) async {
-    // SỬA: Chỉ định rõ endpoint là /forecast
     final forecastUri = Uri.parse(
       '$_baseUrl/forecast?q=$cityName&appid=$apiKey&units=metric',
     );
@@ -59,7 +55,6 @@ class WeatherService {
           )
           .toList();
 
-      // Giới hạn chỉ lấy 5 ngày tới, bỏ qua ngày hôm nay nếu có
       return dailyForecasts.length > 5
           ? dailyForecasts.sublist(1, 6)
           : dailyForecasts;

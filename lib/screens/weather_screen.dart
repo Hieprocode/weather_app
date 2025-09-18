@@ -1,5 +1,3 @@
-// lib/screens/weather_screen.dart
-
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
@@ -56,7 +54,6 @@ class WeatherScreenState extends State<WeatherScreen> {
         child: SafeArea(
           child: Column(
             children: [
-              // --- Phần tìm kiếm ---
               Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 20,
@@ -88,7 +85,6 @@ class WeatherScreenState extends State<WeatherScreen> {
                   ),
                 ),
               ),
-              // --- Phần hiển thị kết quả ---
               Expanded(
                 child: Consumer<WeatherProvider>(
                   builder: (context, provider, child) {
@@ -114,15 +110,12 @@ class WeatherScreenState extends State<WeatherScreen> {
                       );
                     }
 
-                    // Giao diện chính khi có dữ liệu
                     return Column(
                       children: [
-                        // PHẦN THỜI TIẾT HIỆN TẠI
                         Expanded(
                           flex: 3,
                           child: _buildCurrentWeather(provider),
                         ),
-                        // PHẦN DỰ BÁO 5 NGÀY
                         Expanded(flex: 2, child: _buildForecastList(provider)),
                       ],
                     );
@@ -202,7 +195,6 @@ class WeatherScreenState extends State<WeatherScreen> {
   }
 }
 
-// TÁCH RA WIDGET RIÊNG CHO TỪNG MỤC DỰ BÁO
 class ForecastCard extends StatelessWidget {
   final Forecast forecast;
   const ForecastCard({super.key, required this.forecast});
@@ -220,7 +212,6 @@ class ForecastCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
               Text(
-                // Định dạng ngày: 'Th 2', 'Th 3'...
                 DateFormat('E', 'vi_VN').format(forecast.dateTime),
                 style: const TextStyle(
                   fontWeight: FontWeight.bold,
