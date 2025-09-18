@@ -1,16 +1,20 @@
-# weather_app
+# Weather App - Flutter Demo
 
-A new Flutter project.
+Đây là một ứng dụng thời tiết đơn giản được xây dựng bằng Flutter .
 
-## Getting Started
+## 🚀 Tính năng chính
 
-This project is a starting point for a Flutter application.
+- Xem thời tiết hiện tại của một thành phố mặc định.
+- Tìm kiếm và xem thời tiết của bất kỳ thành phố nào trên thế giới.
+- Hiển thị dự báo thời tiết cho 5 ngày tiếp theo.
 
-A few resources to get you started if this is your first Flutter project:
+## 📸 Ảnh chụp màn hình
+![alt text](image.png)
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## 🛠️ Công nghệ sử dụng
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- **Ngôn ngữ:** Dart
+- **Framework:** Flutter
+- **Quản lý trạng thái:** Provider
+- **API:** OpenWeatherMap
+- **Thư viện:** http, intl, collection, diacritic
