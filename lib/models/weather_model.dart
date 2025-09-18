@@ -1,0 +1,25 @@
+// lib/models/weather_model.dart
+
+class Weather {
+  final String cityName;
+  final double temperature;
+  final String description;
+  final String icon;
+
+  Weather({
+    required this.cityName,
+    required this.temperature,
+    required this.description,
+    required this.icon,
+  });
+
+  // Factory constructor để parse dữ liệu JSON từ API
+  factory Weather.fromJson(Map<String, dynamic> json) {
+    return Weather(
+      cityName: json['name'],
+      temperature: json['main']['temp'].toDouble(),
+      description: json['weather'][0]['description'],
+      icon: json['weather'][0]['icon'],
+    );
+  }
+}
